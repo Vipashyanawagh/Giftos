@@ -3,6 +3,8 @@ from django.shortcuts import render,redirect
 from django.http import HttpResponse
 from .models import Customer
 from django.contrib.auth import authenticate,login
+from .models import ImageUploader 
+from django.http import HttpResponseRedirect
 
 def index(request):
     name=request.session.get('name')
@@ -91,9 +93,41 @@ def regis(request):
     return render(request, 'registration.html')
 
   
+def login(request):
+    request.session.flush()
 
+    if request.method == 'POST':
+        unm1 = request.POST.get('unm')
+        pw1 = request.POST.get('pw')
 
+        # FIX: Use filter instead of get()
+        data = Customer.objects.filter(unm=unm1, pw=pw1).first()
 
+        if data:
+            request.session['name'] = unm1
+            request.session['data'] = data.id
+            return redirect('/')
+        else:
+            return render(request, 'login.html', {
+                "error": "Invalid Username or Password"
+            })
 
+    return render(request, 'login.html')
 
+    
+def upload_image(request):
+    if request.method == 'POST'and len(request.FILES) !=0:
+        image_uploader_obj = ImageUploader()
+        image_uploader_obj.photo = request.FILES['image']
+        image_uploader_obj.save()
 
+    all_images = ImageUploader.objects.all()
+
+    return render(request=request, template_name="ImageUpload.html", context={'img': all_images})
+
+def delete_data(request, image_id):
+    if request.method == 'POST':
+        obj = ImageUploader.objects.get(pk=image_id)
+        obj.delete()
+        # In HttpResponseRedirect take the 'route' of the urls
+        return HttpResponseRedirect("/images/")

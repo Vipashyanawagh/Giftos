@@ -11,6 +11,7 @@
   <meta name="description" content="" />
   <meta name="author" content="" />
   <link rel="shortcut icon" href="{% static 'img/favicon.png' %}" type="image/x-icon">
+  
 
   <title>
     Giftos
@@ -73,6 +74,9 @@
             <li class="nav-item">
             <a class="nav-link" href="/userdtl">User</a>
             </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/images">ImageUpload</a>
+            </li>
             {% else %}
             <li class="nav-item">
           <a class="nav-link" href="/regis">Sign-Up</a>
@@ -89,6 +93,7 @@
             <a href="/login">
               <i class="fa fa-shopping-bag" aria-hidden="true"></i>
             </a>
+            
             {% endif %}
             <form class="form-inline ">
               <button class="btn nav_search-btn" type="submit">
